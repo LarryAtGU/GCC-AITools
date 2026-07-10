@@ -1,5 +1,5 @@
 # AI-Powered Development — GCC 2026 T2
-## Course Topic Outline (v5 — redesign draft)
+## Course Topic Outline (v6 — Claude Code-centric redesign)
 
 **Audience:** Griffith Coding Club (GCC) members, Griffith IT students, delivered online
 **Format:** 5 sessions, 1 hour each
@@ -36,22 +36,33 @@ Dr Wen's other courses this year:
    it didn't match either course's actual stack. New projects mirror OOSD's tooling
    (IntelliJ, Java) and MAD's tooling (VSCode, JS/React) directly, without touching
    graded assignment content.
-5. Overall 5-session arc: **Explore → IDE tools → Agentic/MCP → Vibe coding →
-   Full workflow & showcase.**
+5. **Course is Claude Code-centric, not tool-neutral.** Chat-window LLMs (ChatGPT,
+   Claude.ai, Gemini) and IDE completions (Copilot, Cursor) are low-ceiling tools
+   students can and likely already do stumble into on their own — they get one
+   session as a comparison baseline. Claude Code is treated as the tool with real
+   depth and career relevance, and gets three full sessions (2–4) built as a
+   **consume → produce** arc: fundamentals, then consuming existing extensibility
+   (subagents/skills/MCP servers), then building your own.
+6. Overall 5-session arc: **Baseline tools → Claude Code fundamentals → Advanced
+   Claude Code → Claude Code at scale → Vibe coding & full workflow.**
 
 ---
 
-## Session 1 — The AI Coding Landscape
-*Foundations: how these tools actually work, and the honest tradeoffs*
+## Session 1 — The AI Coding Landscape & Baseline Tools
+*Foundations, fast — establish the ceiling of the "easy" tools before spending four sessions past it*
 
 **Main topics**
 - How AI coding tools work: LLMs, tokens, context windows (plain-language, not math)
-- The three tool categories: IDE assistants, agentic CLI tools, browser-based builders
-- What's free for students (Copilot Free, Cursor student verification, Claude/ChatGPT free tiers)
+- The tool categories: direct chat LLMs, IDE completions/inline chat, agentic CLI tools, browser-based builders
+- What's free for students (Copilot Free, Cursor student verification, Claude/ChatGPT/Gemini free tiers)
 - When AI helps vs. hurts: hallucinations, over-reliance, academic integrity, security
 
 **Demo**
-Solve one small class/component three ways — manual / Copilot completions / chat.
+Solve one small class/component three ways, back to back, to make the comparison concrete:
+(a) paste the request directly into ChatGPT/Claude.ai/Gemini and copy the answer back,
+(b) Copilot/Cursor inline completions + chat in the IDE,
+(c) a first glimpse of Claude Code doing the same task agentically (no explanation yet —
+just "watch what's different"). This sets up the hook for why sessions 2–4 focus on (c).
 Introduces both demo projects that the rest of the course builds on:
 - Track J: a `Tank` class in IntelliJ (position, direction, health fields; constructor;
   `move()` stub) — the base class the Tank Skirmish game grows from
@@ -59,40 +70,76 @@ Introduces both demo projects that the rest of the course builds on:
 
 ---
 
-## Session 2 — AI in the Editor: IntelliJ & VSCode
-*Going deep on the IDE assistants students will actually use daily*
+## Session 2 — Claude Code Fundamentals
+*The agentic loop: gather context → act → verify → iterate*
 
 **Main topics**
-- GitHub Copilot: tab completions, chat, slash commands, agent mode
-- Cursor: Composer (multi-file edits), Cmd/Ctrl+K inline edits; IntelliJ AI Assistant as
-  the IntelliJ-native alternative
-- Prompt engineering for code: specificity, providing context, iterating
-- Reading and critically reviewing AI-generated code (not just accepting it)
+- What "agentic coding" means, concretely: Claude Code reads the codebase itself
+  (agentic search — grep/glob/read on demand), proposes and takes actions, and
+  verifies its own work (runs tests/builds), rather than requiring you to paste
+  context in
+- `CLAUDE.md`: persistent project context — conventions, build/test commands,
+  structure, "never do X" rules
+- Permission modes as the safety dial: default (ask each time), accept-edits,
+  plan mode (read-only exploration before committing to changes) — cycle with
+  `Shift+Tab`
+- Session management: starting (`claude`, `claude "task"`), resuming/continuing,
+  `Esc` to interrupt, double-`Esc` to rewind to a checkpoint
+- Core commands worth knowing by heart: `/init` (generate a starter CLAUDE.md),
+  `/clear` (fresh session), `/compact` (summarize to free context), `/model`
+  (switch models), `/permissions`
+- Everyday interactive shortcuts: `@` for file-path autocomplete, `!` to run a
+  shell command directly, pasting screenshots as context
 
 **Demo**
-- Track J (IntelliJ): add wall collision detection and a `Bullet` class with basic
-  firing/cooldown logic to the Tank Skirmish demo, using completions + chat
-- Track W (VSCode): add a new component/page to the React demo app the same way
-  (e.g. a filter panel or a settings page)
+- Track J (IntelliJ): agentically add wall collision detection and a `Bullet`
+  class with basic firing/cooldown logic to the Tank Skirmish demo — starting in
+  plan mode, then letting Claude Code execute and run tests itself
+- Track W (VSCode): agentically scaffold a new component/page in the React demo
+  app (e.g. a filter panel), same plan-then-execute flow
 
 ---
 
-## Session 3 — Agentic AI & MCP
-*From "suggests a line" to "plans and executes a task"*
+## Session 3 — Advanced Claude Code: Extending What It Can Do
+*Consuming Claude Code's extensibility — subagents, skills, and MCP servers built by others*
 
 **Main topics**
-- What "agentic coding" means: plan → execute → iterate autonomously
-- Claude Code walkthrough: reading a whole codebase, CLAUDE.md, multi-file changes,
-  running tests itself
-- MCP (Model Context Protocol): what it is, why it matters, live demo connecting a
-  server (e.g. filesystem/GitHub)
+- Subagents: delegating a sub-task (research, review, parallel work) to an
+  isolated context so it doesn't bloat the main conversation
+- Skills: reusable, on-demand instruction sets Claude Code loads for specific
+  tasks (e.g. code review, verification workflows) — the idea, and where to find
+  existing ones
+- MCP (Model Context Protocol): what it is, why it matters, and how it differs
+  from a plain API integration — *consuming* a server someone else built
+- Live demo connecting a real remote MCP server (GitHub) — including the
+  authentication model (OAuth vs. personal access token) as a genuine
+  troubleshooting example, not just a happy path
+- Multi-model awareness: when a heavier/lighter model matters for a task,
+  switching with `/model`
 
 **Demo**
-- Track J: agentically implement a simple `EnemyTank` subclass with basic movement AI,
-  a scoring system, and level progression (more enemies per level), with generated
-  JUnit tests for collision detection
+- Track J: agentically implement a simple `EnemyTank` subclass with basic
+  movement AI, a scoring system, and level progression (more enemies per level),
+  with generated JUnit tests for collision detection — using a subagent for the
+  test-writing pass
 - Track W: agentically scaffold a multi-file feature (e.g. a settings page with
   persisted state via localStorage) in the React demo
+- Cross-track: connect the GitHub MCP server live and use it for a real task
+  (e.g. opening an issue or reading a PR) against the demo repo
+
+**Note from a live test run — GitHub MCP auth, PAT vs. OAuth (added 2026-07-09)**
+Real-world troubleshooting worth using as course content, not just prep: connecting
+Claude Code to GitHub's remote MCP endpoint (`api.githubcopilot.com/mcp`) via the
+built-in "Authenticate" OAuth flow failed with *"Incompatible auth server: does not
+support dynamic client registration"* — that endpoint doesn't support OAuth dynamic
+client registration. The fix was a fine-grained personal access token passed as a
+bearer header instead (`claude mcp add --transport http github ... --header
+"Authorization: Bearer <PAT>"`). Good live material for "reading an error message
+and finding the actual fix" rather than presenting MCP setup as always frictionless —
+and a natural segue into a genuine security point: a token pasted into a terminal
+session (even via a wrapped `<bash-input>` in a chat UI) can end up logged somewhere
+you didn't intend, so it's worth showing students to type such commands directly in
+their own terminal rather than through an intermediary.
 
 **Note from a live test run — MCP demo, code vs. diagrams (added 2026-07-09)**
 Ran a real end-to-end test of the Lucid MCP connector (create/read/edit a diagram)
@@ -130,35 +177,69 @@ abstract claim.
 
 ---
 
-## Session 4 — Vibe Coding & Rapid Prototyping
-*Browser-based builders, and knowing when NOT to use them*
+## Session 4 — Claude Code at Scale: Large Systems & Building Your Own Tools
+*From consuming extensibility to producing it — and the context-management problem industry codebases actually have*
 
 **Main topics**
-- What "vibe coding" is: Bolt.new, Lovable, v0 — describe an app, get a working prototype
-- Strengths (speed, MVPs, hackathons) vs. limits (structure, maintainability, correctness)
-- Prototype vs. production: when vibe coding is enough, when it isn't
+- The large/multi-repo context problem: why "compress the whole repo into context"
+  (tools like Repomix/Gitingest) is the right answer for chat-only LLMs but is
+  *not* how Claude Code itself should scale — it already does agentic, on-demand
+  search rather than needing the whole codebase loaded at once
+- Practical context budgeting for big codebases: `CLAUDE.md` scoped per package,
+  being specific about which module/concern a prompt targets, never asking it to
+  load a whole monorepo at once
+- The real industry answer for genuinely multi-repo work: expose cross-repo
+  search as a tool Claude can call (an MCP server), rather than trying to pre-load
+  everything — e.g. the GitHub MCP server's code search, or a custom internal
+  code-search server
+- **Hands-on: build a minimal custom MCP server** (or a custom Skill) exposing a
+  project-specific tool, and have Claude Code use it — the "produce" half of the
+  session 3 → 4 arc
+- Brief: hooks, as the mechanism for automation that doesn't need Claude's
+  reasoning at all (e.g. run a linter after every edit) — contrast with
+  skills/MCP, which do involve reasoning
 
 **Demo**
-Prompt Bolt.new/Lovable to build something in one shot, compare the generated code's
-structure/quality against the hand-guided Track J/W projects from Sessions 2–3 —
-grounds the discussion in code students already understand.
+Build one small custom MCP server together (scope tightly — one tool, one clear
+purpose) exposing something project-specific, e.g.:
+- Track J: a tool that queries the Tank Skirmish game's level/entity data
+- Track W: a tool that queries the React demo app's local mock data/API
+
+Then have Claude Code call it live to complete a small task, closing the loop from
+"here's a server someone else built" (session 3) to "here's one you built yourself."
+
+*Scoping note:* this is the most technically demanding session in the course —
+writing even a minimal MCP server needs more setup than a completions-style demo.
+Consider preparing a partially-built server in advance ("let's extend this one
+live") rather than building fully from scratch in the hour, to protect against
+running out of time.
 
 ---
 
-## Session 5 — Full AI-Assisted Workflow, Career & Showcase
-*Testing, docs, review, and putting it in perspective*
+## Session 5 — Vibe Coding & Full AI-Assisted Workflow
+*Rounding out the toolkit, then finishing the project*
 
-**Main topics**
-- Building a layered AI toolkit: which tool for which task
-- AI for testing, documentation, and code review/refactoring
+**Main topics (first ~20 min)**
+- Vibe coding: what it is (Bolt.new, Lovable, v0 — describe an app, get a working
+  prototype), strengths (speed, MVPs, hackathons) vs. limits (structure,
+  maintainability, correctness) — kept deliberately short, since a full hour of
+  vibe coding alone doesn't have enough distinct content
+- Building a layered AI toolkit: which tool for which task, tying back to
+  sessions 1–4
+- AI for testing, documentation, and code review/refactoring as a quick recap
 - AI in the job market: what employers expect, talking about AI skills on a resume
 - Ethics and academic integrity — recap, tie back to why Track J is a distinct game
   from the OOSD assignment, not a clone of it
 
 **Demo**
-- Track J: generate JUnit 5 tests + Javadoc, refactor a rough spot in the Tank
-  Skirmish demo (e.g. extract bullet-movement logic out of the game loop)
-- Track W: generate Vitest tests + README, refactor a rough spot in the React demo
+- Quick vibe-coding comparison: prompt Bolt.new/Lovable to build something in one
+  shot, compare the generated code's structure/quality against the hand-guided
+  Track J/W projects from sessions 2–4
+- Then: finish/polish the demo project live using the full toolkit — generate
+  JUnit 5 tests + Javadoc and refactor a rough spot (Track J), generate Vitest
+  tests + README and refactor a rough spot (Track W). This session is framed
+  explicitly as a **capstone/demo session** — less new conceptual content, more
+  "watch the whole workflow end-to-end and finish the thing."
 
 **Showcase (last ~15–20 min)**
 Volunteers demo what they built across the 5 sessions. Group discussion on responsible
@@ -166,10 +247,57 @@ AI use at uni and at work.
 
 ---
 
+## Claude Code command/feature coverage by session
+
+Reference for slide-writing — what to teach explicitly vs. mention in passing.
+**Verify anything marked (unverified) against the live `/help` output and
+`code.claude.com/docs` shortly before each session** — the command surface
+evolves and this list was compiled mid-2026; don't put an unverified command
+on a slide.
+
+**Session 2 — teach explicitly:**
+`CLAUDE.md`, permission modes + `Shift+Tab`, plan mode, `/init`, `/clear`,
+`/compact`, `/model`, `/permissions`, `Esc` / double-`Esc` rewind, `@` file
+mentions, `!` shell mode, resuming a session.
+
+**Session 3 — teach explicitly:**
+Subagents (concept + when to delegate), Skills (concept + using existing ones,
+e.g. a code-review skill), MCP servers (concept, remote vs. local, connecting
+one), `/agents`, `/mcp`.
+*Mention briefly:* hooks (full treatment deferred to session 4).
+
+**Session 4 — teach explicitly:**
+Building a minimal custom MCP server, context-budgeting practices for large
+repos, cross-repo code search via MCP. *Teach:* hooks, as the "automation
+without reasoning" contrast to skills/MCP.
+*Mention only:* settings.json / org-level permission policies, plugins
+(bundling skills+hooks+MCP+subagents for distribution).
+
+**Worth a brief mention somewhere in 2–4, not a deep dive:**
+`/cost`, `/doctor`, `/bug`, `/export`, `/add-dir`, multi-model selection
+rationale (when Opus/Haiku vs. default), extended-thinking/effort-level
+controls (unverified exact command name — confirm live), background/detached
+sessions (unverified exact command name — confirm live).
+
+**Niche, name-drop at most:**
+Vim mode, remote control from a browser, cloud-hosted sessions, voice
+dictation-type features (unverified — confirm these exist before mentioning).
+
+---
+
 ## Open items for next pass
 - [ ] Confirm exact feature list per session for Track J Tank Skirmish demo (avoid scope creep)
 - [ ] Confirm exact feature list per session for Track W React demo
-- [ ] Decide whether Session 4's vibe-coding demo should be track-split or shared
-- [ ] Decide whether to show the Lucid MCP demo live or via prepared screenshots,
-      given layout iteration took several rounds in testing
+- [ ] Verify the "worth a brief mention" and "niche" command list above against
+      live `/help` output before finalizing slides — several entries came from
+      web research on documentation, not direct verification, and Claude Code's
+      command surface changes over time
+- [ ] Decide whether the custom MCP server in Session 4 is built fully live or
+      extended from a prepared starting point (see scoping note in Session 4)
+- [ ] Decide whether to show the Lucid MCP demo and the GitHub PAT/OAuth
+      troubleshooting live or via prepared screenshots, given both took a few
+      rounds of iteration in testing
+- [ ] `docs/course-structure.html` is now stale — it still reflects the old
+      "Campus Marketplace" project and the pre-v6 5-session breakdown. Needs a
+      rewrite (or explicit retirement) once this outline is finalized.
 - [ ] Draft slides/scripts for Sessions 2–5 (Session 1 script already exists in `slides/`)
