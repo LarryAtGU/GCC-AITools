@@ -5,7 +5,7 @@
 **Duration:** ~60 minutes
 **Presenter:** Dr Larry Wen
 
-**Note on this version:** the demo is no longer a separate block at the end — each "Try It" pair (instruction slide + screenshot-placeholder slide) sits immediately after the category slide it belongs to (Slides 9–10, 12–13, 15–16). Setup instructions are still a contiguous walkthrough (Slides 21–36) since they don't map to a single category. Screenshot placeholders are empty picture placeholders in the pptx — click them in PowerPoint to insert your own screenshot.
+**Note on this version:** the demo is woven into the flow, not a separate block — each "Try It" moment sits immediately after the category slide it belongs to, and the IntelliJ/Copilot and Claude Code walkthroughs (Slides 13–18, 20–21) use real screenshots you captured live. Setup instructions (Slides 25–40) are a contiguous walkthrough since they don't map to a single category — each tool gets an instruction slide followed by a slide with the link and a screenshot.
 
 ---
 
@@ -27,7 +27,7 @@
 >
 > Then we'll walk through the four categories of AI coding tools available today — and this time, we're not just going to talk about each one, we're going to try it right there on the spot. Starting with the one you've probably already used without thinking of it as a "coding tool": pasting questions directly into a chat window like ChatGPT or Claude.ai. From there, IDE assistants like Copilot and Cursor, terminal-based agentic tools like Claude Code, and browser-based builders like Bolt.new.
 >
-> We'll cover what's free for students — spoiler: you can do this entire course without paying for a single subscription. There's a full setup walkthrough later in this deck with links and screenshot placeholders, so you can follow along at your own pace even after the session.
+> We'll cover what's free for students — spoiler: you can do this entire course without paying for a single subscription. There's a full setup walkthrough later in this deck with links and real screenshots, so you can follow along at your own pace even after the session.
 >
 > And we'll have an honest conversation about when AI helps your coding and when it actually hurts — including academic integrity, which I know is on everyone's mind.
 >
@@ -105,9 +105,9 @@
 >
 > Watch for: did it explain its approach? Did you need to ask a follow-up to fix or clarify anything?
 
-## Slide 10 — Screenshot: Chat LLM Prompt & Answer
+## Slide 10 — Chat LLM Prompt & Answer
 
-> *(Screenshot placeholder — insert a capture showing the prompt and the model's full response here.)*
+> *(Screenshot: the prompt and the model's response, captured live.)*
 
 ---
 
@@ -119,23 +119,53 @@
 >
 > Cursor is actually a fork of VS Code — so it looks and feels almost identical — but it has AI built in much more deeply. Its standout feature is Composer, which lets you describe a change in natural language and it edits multiple files at once. You can also use Cmd+K — or Ctrl+K on Windows — to do quick inline edits on selected code.
 >
-> How do they work? They see your current file and your open tabs as context, and they use that to suggest code as you type or to answer questions in the chat sidebar — already a step up from the chat-window approach, because the tool is pulling in some of that context for you automatically. Let's see it in action.
+> How do they work? They see your current file and your open tabs as context, and they use that to suggest code as you type or to answer questions in the chat sidebar — already a step up from the chat-window approach, because the tool is pulling in some of that context for you automatically. Let's see it in action — and since we've got both an IntelliJ track and a VS Code track in the room, we're going to walk through Copilot in both.
 
 ---
 
 ## Slide 12 — Try It: Copilot + Cursor (IDE Tools)
 
-> Now the same idea, but in the editor. If you're on the Java track, in IntelliJ or VS Code, start typing the `Tank` class — position, direction, and health fields, a constructor, and a `move()` stub — and watch Copilot suggest the rest inline, accepting with Tab. Then try describing the same class to Cursor Composer in one prompt and compare what comes out.
+> Now the same idea, but in the editor. If you're on the Java track, in IntelliJ, start typing the `Tank` class — position, direction, and health fields, a constructor, and a `move()` stub — and watch Copilot suggest the rest inline, accepting with Tab.
 >
 > If you're on the React track, in VS Code, do the same with the `ScoreBadge` component — props and conditional rendering — watching Copilot's inline suggestions, then trying Cursor Composer.
+>
+> I'm going to show you the VS Code side first with Copilot Chat, then walk through the full Copilot setup and usage in IntelliJ step by step, since that one has a few more moving parts.
 
-## Slide 13 — Screenshot: IDE Demo (Java & React)
+## Slide 13 — Add GitHub Copilot Chat in VSCode
 
-> *(Screenshot placeholders — top for the Java/IntelliJ Tank class, bottom for the React/VS Code ScoreBadge component.)*
+> *(Screenshots: Copilot Chat in VS Code, captured live.)* Here's Copilot Chat running in VS Code on the React side — notice how it can see the file you're in and respond directly in the sidebar.
 
 ---
 
-## Slide 14 — Category 3: Agentic CLI Tools
+## Slide 14 — Install GitHub Copilot in IntelliJ
+
+> Now let's set this up properly in IntelliJ for the Java track, since it's a slightly different flow than VS Code's Extensions panel. Go to Preferences, then Plugins, and search for "GitHub Copilot." Click Install.
+
+## Slide 15 — Install GitHub Copilot (II)
+
+> Once it's installed, click OK, then close and restart IntelliJ — the plugin needs a restart to activate.
+
+---
+
+## Slide 16 — Sign In
+
+> After restarting, look at the Copilot icon — it'll show that you're not signed in yet. Click it to open the menu and choose to sign in. IntelliJ will take you through GitHub's device authorization flow in your browser. Once you're signed in, the icon changes to a green checkmark — that's your confirmation it's working.
+
+---
+
+## Slide 17 — Use Copilot (I)
+
+> To actually use it, click the lightbulb icon that appears near your code — that opens a menu, and from there you select "Open GitHub Copilot Inline Chat."
+
+## Slide 18 — Use Copilot (II)
+
+> From the inline chat, type a prompt — in our case, "please update the Tank class for a game of Tank Fight." Copilot shows you its suggested code changes, and you get the choice to Keep All or Undo All. This is the same accept-or-reject control you have with inline completions, just applied to a bigger multi-line suggestion.
+>
+> That's Copilot working in both VS Code and IntelliJ. Now let's look at the next category up.
+
+---
+
+## Slide 19 — Category 3: Agentic CLI Tools
 
 > The third category is what we call agentic CLI tools — AI that runs in your terminal and can act autonomously across your entire codebase.
 >
@@ -145,23 +175,23 @@
 >
 > How are these different from IDE assistants? The big difference is scope. IDE assistants work at the file level — they see what's open in your editor. Agentic tools work at the project level — they can create, edit, and delete multiple files, run commands, execute tests, and iterate on their own output. That makes them much more powerful for large changes like adding a new feature or doing a big refactor.
 >
-> I want to flag something on this slide directly: this is the tool we're going to spend Sessions 2 through 4 on — three full sessions, more than any other tool in this course. Chat windows and IDE completions are useful, and you'll keep using them, but they have a ceiling you can hit on your own. Claude Code is where the real depth is, and it's genuinely relevant to how software gets built in industry. Let's get your first look at it right now.
+> I want to flag something on this slide directly: this is the tool we're going to spend Sessions 2 through 4 on — three full sessions, more than any other tool in this course. Chat windows and IDE completions are useful, and you'll keep using them, but they have a ceiling you can hit on your own. Claude Code is where the real depth is, and it's genuinely relevant to how software gets built in industry. Let's get your first look at it right now, inside IntelliJ.
 
 ---
 
-## Slide 15 — Try It: A First Glimpse of Claude Code
+## Slide 20 — Open Claude Code in IntelliJ
 
-> This one you're just watching, not doing yourselves today — full setup for everyone comes in Session 2. I'm going to run `claude` in the terminal, in the same project folder, and ask it to build the same thing: the `Tank` class for Java, the `ScoreBadge` component for React.
+> Here's how you get to it: open the terminal panel in IntelliJ, select Claude Code, and type your prompt — same `Tank` class task as before.
+
+## Slide 21 — Claude Code Reaction
+
+> Now look closely at what happens next — and this is the whole point of today's glimpse. Claude Code doesn't immediately try to modify the class. Instead, it asks questions to understand your intent first. Check the image — you can see it's gathering more information before it touches any code, rather than guessing and editing straight away like Copilot's inline suggestion did.
 >
-> I'm not going to explain the mechanics yet — just watch. Does it read the project first? Does it check its own work afterwards? Keep that question in mind; that's exactly what Session 2 unpacks.
-
-## Slide 16 — Screenshot: Claude Code in Action
-
-> *(Screenshot placeholders — top for Claude Code building the Java Tank class, bottom for the React ScoreBadge component.)*
+> That's a genuinely different behaviour from everything else we've tried today, and it's exactly why Claude Code gets three full sessions later in this course rather than five minutes here. Keep that reaction in mind — Session 2 unpacks exactly why it works this way.
 
 ---
 
-## Slide 17 — Category 4: Browser-Based Builders
+## Slide 22 — Category 4: Browser-Based Builders
 
 > The fourth category is browser-based builders. These are tools where you describe an app in plain English and get a working prototype back — sometimes in under a minute. We won't try this one live today — it gets its own full session later — but let's cover what it is.
 >
@@ -173,13 +203,13 @@
 
 ---
 
-## Slide 18 — Contents (Section 3 highlighted)
+## Slide 23 — Contents (Section 3 highlighted)
 
 > Alright, so now you've seen all four categories, and tried three of them yourselves. The obvious next question is: how much does all this cost? Good news — the answer for students is basically nothing.
 
 ---
 
-## Slide 19 — Free AI Tools for Students
+## Slide 24 — Free AI Tools for Students
 
 > Let me walk through what's available for free.
 >
@@ -197,7 +227,7 @@
 
 ---
 
-## Slide 20 — What You Need to Get Started
+## Slide 25 — What You Need to Get Started
 
 > Before our next session, there are a few things I'd like you to set up so we can hit the ground running. Rather than just tell you, the next several slides walk through each tool one at a time — a quick instruction slide, then a slide with the link and a screenshot of exactly where to click. You can follow along live, or come back to these slides later at your own pace.
 >
@@ -205,93 +235,89 @@
 
 ---
 
-## Slide 21 — Setup: GitHub Account
+## Slide 26 — Setup: GitHub Account
 
 > First, if you don't already have one, create a GitHub account. Use your Griffith student email if you can — it makes the Student Developer Pack verification faster later. Pick a professional username; you'll be using this account throughout the course, and probably your whole career. It's completely free.
 
-## Slide 22 — GitHub Account — Sign-Up Page
+## Slide 27 — GitHub Account — Sign-Up Page
 
-> Here's the sign-up page at github.com/signup. *(Screenshot placeholder — insert a capture of the sign-up form here.)*
+> Here's the sign-up page at github.com/signup.
 
 ---
 
-## Slide 23 — Setup: GitHub Student Developer Pack
+## Slide 28 — Setup: GitHub Student Developer Pack
 
 > Next, apply for the GitHub Student Developer Pack at education.github.com/pack, using your Griffith student email or student ID to verify. This is what unlocks Copilot Pro for free, plus a long list of other developer tools. One important heads-up: verification can take a few days, so please apply now rather than the night before Session 2.
 
-## Slide 24 — Student Developer Pack — Application Page
+## Slide 29 — Student Developer Pack — Application Page
 
-> Here's the application/benefits page. *(Screenshot placeholder — insert a capture of the Student Developer Pack page here.)*
+> Here's the application/benefits page.
 
 ---
 
-## Slide 25 — Setup: Node.js (React / Track W)
+## Slide 30 — Setup: Node.js (React / Track W)
 
 > If you're following the React track, you'll need Node.js — it's what runs Vite and npm for our React demos. Head to nodejs.org and grab the LTS version. Once it's installed, you can check it worked by opening a terminal and running `node -v` and `npm -v`.
 
-## Slide 26 — Node.js — Download Page
+## Slide 31 — Node.js — Download Page
 
-> Here's the Node.js download page — make sure you grab the LTS button, not "Current." *(Screenshot placeholder — insert a capture of the downloads page here.)*
+> Here's the Node.js download page — make sure you grab the LTS button, not "Current."
 
 ---
 
-## Slide 27 — Setup: VS Code
+## Slide 32 — Setup: VS Code
 
 > Everyone should install VS Code, regardless of track — we'll use it for the Copilot demos, and it's the general editor for the React track. Head to code.visualstudio.com and download the build for your OS.
 
-## Slide 28 — VS Code — Download Page
+## Slide 33 — VS Code — Download Page
 
-> Here's the download page. *(Screenshot placeholder — insert a capture of the VS Code download page here.)*
-
----
-
-## Slide 29 — Setup: GitHub Copilot Extension
-
-> Once VS Code is installed, open the Extensions panel — Cmd or Ctrl+Shift+X — search for "GitHub Copilot," and install it. It'll prompt you to sign in with the GitHub account you just created. Once it's active, you'll see a small Copilot icon in the bottom status bar — that's your confirmation it's working.
-
-## Slide 30 — GitHub Copilot — Installed in VS Code
-
-> *(Screenshot placeholder — insert a capture of the Extensions panel showing Copilot installed and signed in here.)*
+> Here's the download page.
 
 ---
 
-## Slide 31 — Setup: Cursor
+## Slide 34 — Setup: GitHub Copilot Extension
+
+> Once VS Code is installed, open the Extensions panel — Cmd or Ctrl+Shift+X — search for "GitHub Copilot," and install it. It'll prompt you to sign in with the GitHub account you just created. Once it's active, you'll see a small Copilot icon in the bottom status bar — that's your confirmation it's working. You've already seen what this looks like in action back in the Copilot Chat screenshots earlier in the deck.
+
+---
+
+## Slide 35 — Setup: Cursor
 
 > Now download Cursor from cursor.com. Sign in once it's installed — and if your Student Developer Pack verification has gone through, apply for Cursor's Student Pro plan too, which is free for a full year with unlimited completions.
 
-## Slide 32 — Cursor — Download Page
+## Slide 36 — Cursor — Download Page
 
-> Here's the Cursor download page. *(Screenshot placeholder — insert a capture of the Cursor download page here.)*
-
----
-
-## Slide 33 — Setup: JDK (Java / Track J)
-
-> If you're on the Java track, you'll need a JDK. Install JDK 21 LTS or newer — JDK 25 LTS is the current recommended version — via a distribution like Eclipse Temurin at adoptium.net. Once installed, verify it in a terminal with `java -version`.
-
-## Slide 34 — JDK — Download Page
-
-> Here's the Temurin JDK download page. *(Screenshot placeholder — insert a capture of the download page here.)*
+> Here's the Cursor download page.
 
 ---
 
-## Slide 35 — Setup: IntelliJ IDEA (Java / Track J)
+## Slide 37 — Setup: JDK (Java / Track J)
 
-> Finally for the Java track, install IntelliJ IDEA from jetbrains.com/idea — the free Community Edition is enough for everything we do in this course. If you want the Ultimate Edition, Griffith students can get it free through the JetBrains education program at jetbrains.com/community/education.
+> If you're on the Java track, you'll need a JDK. Install JDK 25 LTS from Oracle — head to oracle.com/java/technologies/downloads. It's free to use under Oracle's No-Fee Terms and Conditions. Once installed, verify it in a terminal with `java -version`.
 
-## Slide 36 — IntelliJ IDEA — Download Page
+## Slide 38 — JDK — Download Page
 
-> Here's the IntelliJ IDEA download page. *(Screenshot placeholder — insert a capture of the download page here.)*
+> Here's the Oracle Java SE downloads page — JDK 25 LTS is the one you want.
 
 ---
 
-## Slide 37 — Contents (Section 4 highlighted)
+## Slide 39 — Setup: IntelliJ IDEA (Java / Track J)
+
+> Finally for the Java track, install IntelliJ IDEA from jetbrains.com/idea. One important thing that's changed recently: JetBrains no longer ships separate Community and Ultimate downloads — as of the 2025.3 release, it's one installer for everyone. The old Community feature set stays free forever, no license required. The paid, formerly-Ultimate features need a subscription, and every new install gets a 30-day free trial of all of them so you can see what you'd be missing. Griffith students: don't pay for that subscription — apply at jetbrains.com/community/education and you'll get it free.
+
+## Slide 40 — IntelliJ IDEA — Download Page
+
+> Here's the IntelliJ IDEA download page — one download, same as I just described.
+
+---
+
+## Slide 41 — Contents (Section 4 highlighted)
 
 > Now for what I think is the most important part of today's session. AI tools are powerful, but they're not magic, and using them without understanding their limitations can actually make you a worse developer. Let's talk about when AI helps and when it hurts.
 
 ---
 
-## Slide 38 — When AI Helps
+## Slide 42 — When AI Helps
 
 > Let's start with the positives. AI is genuinely excellent at certain types of coding tasks.
 >
@@ -305,7 +331,7 @@
 
 ---
 
-## Slide 39 — When AI Hurts
+## Slide 43 — When AI Hurts
 
 > Now the flip side — and please take this seriously.
 >
@@ -319,17 +345,17 @@
 
 ---
 
-## Slide 40 — Comparison & Discussion
+## Slide 44 — Comparison & Discussion
 
-> Let's look back across the three approaches we tried earlier — the chat LLM, Copilot and Cursor, and that first glimpse of Claude Code. Look at speed, correctness, how much you had to fix or tweak, and — most importantly — whether you actually understood what came out.
+> Let's look back across the three approaches we tried earlier — the chat LLM, Copilot in both VS Code and IntelliJ, and that first glimpse of Claude Code. Look at speed, correctness, how much you had to fix or tweak, and — most importantly — whether you actually understood what came out.
 >
-> Discussion prompts for the room: Which approach would you trust for a graded assignment where you need to demonstrate understanding? Which would you reach for at a hackathon with 24 hours on the clock? And — the one I really want you to sit with — what felt different about watching Claude Code work, even without understanding the mechanics yet?
+> Discussion prompts for the room: Which approach would you trust for a graded assignment where you need to demonstrate understanding? Which would you reach for at a hackathon with 24 hours on the clock? And — the one I really want you to sit with — what felt different about watching Claude Code ask questions before touching your code, compared to everything else we tried today?
 >
 > _[Take a few minutes of group discussion here.]_
 
 ---
 
-## Slide 41 — Questions
+## Slide 45 — Questions
 
 > That's the content for today's session. Before we wrap up, does anyone have questions? This could be about anything we covered — LLMs, the tools, academic integrity, the demos, or anything else on your mind.
 >
@@ -337,12 +363,12 @@
 
 ---
 
-## Slide 42 — Thank You
+## Slide 46 — Thank You
 
 > Thank you all for coming to Session 1. Just to recap — today we covered how AI coding tools work under the hood, the four main categories of tools with a hands-on try of each, what's available for free, and the important conversation about when AI helps versus when it hurts.
 >
 > For next time, please make sure you've worked through the setup slides — GitHub account, Student Developer Pack, VS Code with Copilot, Cursor, and your track-specific tools. If you're on the Java track, get your JDK and IntelliJ installed too.
 >
-> Starting Session 2, we're spending three full sessions on Claude Code — this is the centre of gravity for the rest of the course. Session 2 is Claude Code fundamentals: how it reads and understands your codebase, `CLAUDE.md`, permission modes, and getting it to make and verify its own changes. It's going to be much more hands-on, and it builds directly on the Tank and ScoreBadge demos we started today.
+> Starting Session 2, we're spending three full sessions on Claude Code — this is the centre of gravity for the rest of the course. Session 2 is Claude Code fundamentals: how it reads and understands your codebase, `CLAUDE.md`, permission modes, and getting it to make and verify its own changes. It's going to be much more hands-on, and it builds directly on the Tank and ScoreBadge demos we started today — including that moment we just saw where Claude Code asked questions before touching the code.
 >
 > If you have any questions between sessions, feel free to reach out through the GCC Discord or come find me during office hours. See you next time!
